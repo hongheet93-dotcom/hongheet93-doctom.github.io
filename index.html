@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="이홍희 — CVS 영업 경력기술서. BGF리테일·편의점 채널 영업, B2B 밀가루 영업 경험.">
+  <title>이홍희 | CVS 영업 경력기술서</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f7;
+      --text: #1a2332;
+      --text-muted: #5a6578;
+      --accent: #1e4d8c;
+      --accent-light: #2d6cb5;
+      --accent-soft: #e8f0fa;
+      --highlight: #c8922a;
+      --highlight-soft: #fdf6e8;
+      --border: rgba(26, 35, 50, 0.08);
+      --shadow: 0 4px 24px rgba(26, 35, 50, 0.06);
+      --shadow-lg: 0 12px 40px rgba(26, 35, 50, 0.1);
+      --radius: 14px;
+      --nav-h: 72px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-weight: 400;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', 'Noto Sans KR', serif;
+      line-height: 1.3;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: rgba(244, 246, 249, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+
+    nav.scrolled { box-shadow: var(--shadow); }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      margin: 5px 0;
+      transition: 0.3s;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--nav-h);
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 20%, rgba(30, 77, 140, 0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(200, 146, 42, 0.06) 0%, transparent 50%),
+        var(--bg);
+    }
+
+    .hero-content {
+      padding: 4rem 0;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 3.75rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s 0.25s forwards;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s 0.4s forwards;
+    }
+
+    .hero-intro {
+      max-width: 560px;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s 0.55s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s 0.7s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(30, 77, 140, 0.3);
+    }
+
+    .btn-primary:hover { box-shadow: 0 6px 24px rgba(30, 77, 140, 0.4); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    .stat-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section { padding: 5rem 0; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      margin-bottom: 2.5rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .about-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .about-card ul {
+      list-style: none;
+    }
+
+    .about-card li {
+      position: relative;
+      padding-left: 1.1rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .about-card li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-light);
+    }
+
+    /* Timeline */
+    .timeline { position: relative; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-soft));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 56px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 12px;
+      top: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .timeline-item.current .timeline-dot {
+      background: var(--highlight);
+      box-shadow: 0 0 0 3px var(--highlight-soft);
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-company {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .timeline-period {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 0.2rem 0.75rem;
+      border-radius: 100px;
+    }
+
+    .timeline-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .timeline-body {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .timeline-body h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .timeline-body ul {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-body li {
+      position: relative;
+      padding-left: 1rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-body li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--accent-light);
+      font-weight: 700;
+    }
+
+    /* Achievement blocks */
+    .achievement-group {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .achievement-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--highlight);
+      background: var(--highlight-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+
+    .metric-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .metric-card {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .metric-card strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-card span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .highlight-box {
+      background: var(--highlight-soft);
+      border-left: 3px solid var(--highlight);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.25rem;
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .highlight-box strong { color: var(--text); }
+
+    /* Skills summary */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .skill-item {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.2s;
+    }
+
+    .skill-item:hover { transform: translateY(-4px); }
+
+    .skill-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-item h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    footer strong { color: #fff; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--surface);
+        padding: 1.5rem;
+        gap: 1rem;
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-110%);
+        opacity: 0;
+        transition: transform 0.3s, opacity 0.3s;
+        pointer-events: none;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-toggle { display: block; }
+
+      .stats { grid-template-columns: repeat(2, 1fr); }
+
+      .about-grid { grid-template-columns: 1fr; }
+
+      .skills-grid { grid-template-columns: 1fr; }
+
+      .timeline::before { left: 14px; }
+
+      .timeline-item { padding-left: 44px; }
+
+      .timeline-dot { left: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">이홍희</a>
+      <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#career">경력</a></li>
+        <li><a href="#skills">역량</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <span class="hero-badge">CVS 영업 · 경력 3년 8개월</span>
+      <h1>이홍희</h1>
+      <p class="hero-subtitle">데이터 기반 영업 전략으로 매출과 수익을 동시에 성장시키는 영업 전문가</p>
+      <p class="hero-intro">
+        BGF리테일·BGF FF 등 편의점 채널 영업과 롯데·오리온·SPC 등 대형 B2B 영업 경험을 보유하고 있습니다.
+        신상품 기획·입점, 프로모션 운영, 판매실적 분석을 통해 거래처 매출과 영업이익을 지속적으로 개선해 왔습니다.
+      </p>
+      <div class="hero-cta">
+        <a href="#career" class="btn btn-primary">경력 보기</a>
+        <a href="#about" class="btn btn-outline">자기소개</a>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat-card">
+          <div class="stat-value" data-target="3.8">0</div>
+          <div class="stat-label">총 경력 (년)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><span data-target="530">0</span>%</div>
+          <div class="stat-label">BGF 영업이익 신장 (2024)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><span data-target="14.2">0</span>%</div>
+          <div class="stat-label">담당 거래처 매출 신장 (2025.6)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">5<span style="font-size:1rem">위</span></div>
+          <div class="stat-label">KPI 달성률 · 빙긋상 수상</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <p class="section-label reveal">About</p>
+      <h2 class="section-title reveal">자기소개</h2>
+
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <h3>저는 이런 영업인입니다</h3>
+          <ul>
+            <li>거래처 니즈를 파악하고 맞춤형 상품·프로모션을 제안합니다</li>
+            <li>판매 데이터와 시장 분석을 기반으로 영업 전략을 수립합니다</li>
+            <li>신상품 기획부터 입점·론칭·운영까지 전 과정을 주도합니다</li>
+            <li>납기·재고·클레임 등 운영 이슈까지 책임감 있게 관리합니다</li>
+          </ul>
+        </div>
+        <div class="about-card reveal">
+          <h3>기본 정보</h3>
+          <ul>
+            <li><strong>성명</strong> — 이홍희</li>
+            <li><strong>지원분야</strong> — CVS 영업</li>
+            <li><strong>총 경력</strong> — 3년 8개월</li>
+            <li><strong>현재</strong> — 한성기업㈜ CVS영업팀 (2023.09 ~)</li>
+            <li><strong>이전</strong> — ㈜사조동아원 대형실수요팀 (2021.04 ~ 2022.11)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="career" style="background: var(--surface-alt);">
+    <div class="container">
+      <p class="section-label reveal">Career</p>
+      <h2 class="section-title reveal">주요 경력 및 성과</h2>
+
+      <div class="timeline">
+
+        <!-- 한성기업 -->
+        <article class="timeline-item current">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <h3 class="timeline-company">한성기업㈜</h3>
+            <span class="timeline-period">2023.09 ~ 현재 · 2년</span>
+          </div>
+          <p class="timeline-meta">CVS영업팀 · 사원</p>
+          <div class="timeline-body">
+            <h4>담당 업무</h4>
+            <ul>
+              <li>BGF리테일, BGF FF MD 및 바이어 대상 영업</li>
+              <li>편의점 채널 전용 상품 기획·제안 (PB, NPB 등)</li>
+              <li>신상품 론칭 제안 및 입점 협의</li>
+              <li>본사 프로모션 기획·운영 (행사기획, 할인정책 협의)</li>
+              <li>월간/분기별 판매실적 분석 및 개선 전략 수립</li>
+              <li>영업 목표 및 판매 전략 수립, 매출 목표 달성 관리</li>
+              <li>시장/경쟁사 분석 및 판매 데이터 기반 영업 전략 개선</li>
+              <li>납기·재고·출고 관리 및 클레임 대응</li>
+              <li>연간 재계약 및 맛살 비딩 참여</li>
+            </ul>
+
+            <h4>주요 성과</h4>
+            <div class="metric-cards">
+              <div class="metric-card">
+                <strong>매출 +14.2%</strong>
+                <span>2025년 6월 누계 · 전년 非</span>
+              </div>
+              <div class="metric-card">
+                <strong>영업이익 +27%</strong>
+                <span>2025년 5월 기준 · 전년 非</span>
+              </div>
+              <div class="metric-card">
+                <strong>매출 +6.4% / 이익 +88%</strong>
+                <span>2024년 담당 거래처 · 전년 非</span>
+              </div>
+              <div class="metric-card">
+                <strong>빙긋상 수상</strong>
+                <span>2024년 KPI 달성률 전사 5등</span>
+              </div>
+            </div>
+
+            <div class="achievement-group">
+              <span class="achievement-tag">BGF리테일</span>
+              <ul>
+                <li>2024년 전년 非 매출 10.6%, 영업이익 530% 신장</li>
+                <li>PB코드 신규 개설 및 '크랩득템 142g' 개발·출시 — 연매출 13억, 연손익 1.8억</li>
+              </ul>
+              <div class="highlight-box">
+                <strong>맛살 카테고리 MS 1위 달성</strong> — (사조)스노우크랩킹 140g의 월평균 판매수량·매출을
+                넘어 BGF리테일 맛살 1위 달성, 현재 1위 유지 중
+              </div>
+              <ul style="margin-top: 0.75rem;">
+                <li>상온코드 신규 개설 및 '육포 2종', '과자안주 2종' 입점 — 월평균 매출 1.5억 (25년 3~4월)</li>
+              </ul>
+            </div>
+
+            <div class="achievement-group">
+              <span class="achievement-tag">BGF FF</span>
+              <ul>
+                <li>2025년 6월 누계 매출 전년 非 150% 신장 — 집밥장조림김밥, 급식대가정석김밥, 백종원스페셜한판 등 원료 입점</li>
+                <li>2024년 매출 전년 非 16% 신장 — 병아리콩주먹밥, 명절한가위도시락, 11첩수반상 등 원료 입점</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 사조동아원 -->
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <h3 class="timeline-company">㈜사조동아원</h3>
+            <span class="timeline-period">2021.04 ~ 2022.11 · 1년 8개월</span>
+          </div>
+          <p class="timeline-meta">대형실수요팀 (B2B영업) · 사원</p>
+          <div class="timeline-body">
+            <h4>담당 업무</h4>
+            <ul>
+              <li>롯데제과, 크라운제과, 해태제과, 오리온, SPC, 도미노피자, 홈플러스 밀가루 B2B 영업</li>
+              <li>거래처 신규 개척 및 기존 거래처 관리 (납품 계약, 거래조건 협의, 비딩 참여)</li>
+              <li>고객사별 용도 맞춤형 제품 제안 및 공급 (프리믹스)</li>
+              <li>단가/원가 관리 및 가격 협상</li>
+              <li>월별·분기별 매출/손익 분석 및 목표관리</li>
+              <li>클레임 대응 및 품질 개선 피드백 전달</li>
+            </ul>
+
+            <h4>주요 성과</h4>
+            <div class="metric-cards">
+              <div class="metric-card">
+                <strong>매출 330억</strong>
+                <span>2022년 11월 누계 · 전년 非 +45%</span>
+              </div>
+              <div class="metric-card">
+                <strong>월 4억</strong>
+                <span>SPC 포켓몬빵 강력분·박력분 신규 수주</span>
+              </div>
+              <div class="metric-card">
+                <strong>월 1.7억 / 이익 1천만</strong>
+                <span>홈플러스 몽블랑제 강력분 비딩 수주</span>
+              </div>
+              <div class="metric-card">
+                <strong>공급가 15% 인상</strong>
+                <span>담당 거래처 영업이익 적자 개선</span>
+              </div>
+            </div>
+            <ul style="margin-top: 1rem;">
+              <li>신규 거래처 개설 및 프로모션 목표 100% 이상 달성 (부침·튀김가루 등)</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <p class="section-label reveal">Strengths</p>
+      <h2 class="section-title reveal">핵심 역량</h2>
+
+      <div class="skills-grid">
+        <div class="skill-item reveal">
+          <div class="skill-icon">📊</div>
+          <h3>데이터 기반 영업</h3>
+          <p>월간·분기별 판매실적 분석, 경쟁사 분석을 통한 전략 수립 및 KPI 달성</p>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-icon">🛒</div>
+          <h3>CVS·편의점 채널</h3>
+          <p>BGF리테일·BGF FF MD 영업, PB/NPB 상품 기획·입점·론칭 전 과정 경험</p>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-icon">🤝</div>
+          <h3>B2B 거래처 관리</h3>
+          <p>대형 제과·유통사 B2B 영업, 비딩·계약·가격 협상 및 신규 개척</p>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-icon">🚀</div>
+          <h3>신상품 기획·론칭</h3>
+          <p>크랩득템, 육포·과자안주 등 신규 SKU 개발 및 채널 입점 주도</p>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-icon">📈</div>
+          <h3>프로모션·매출 관리</h3>
+          <p>본사 행사 기획, 할인정책 협의, 매출·영업이익 목표 달성 관리</p>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-icon">⚙️</div>
+          <h3>운영·CS 관리</h3>
+          <p>납기·재고·출고 관리, 클레임 대응 및 품질 개선 피드백</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>이홍희</strong> · CVS 영업 경력기술서</p>
+    <p style="margin-top: 0.5rem; opacity: 0.6;">© 2026 All rights reserved.</p>
+  </footer>
+
+  <script>
+    /* Navigation scroll effect & active link */
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section, header.hero');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (window.scrollY >= top) {
+          current = section.getAttribute('id') || '';
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+
+    /* Mobile menu toggle */
+    const navToggle = document.getElementById('navToggle');
+    const navLinksEl = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navLinksEl.classList.toggle('open');
+    });
+
+    navLinksEl.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinksEl.classList.remove('open'));
+    });
+
+    /* Scroll reveal animation */
+    const revealEls = document.querySelectorAll('.reveal, .timeline-item, .stat-card');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* Animated counter for stats */
+    function animateCounter(el, target, duration = 1500) {
+      const isDecimal = String(target).includes('.');
+      const start = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = eased * target;
+
+        el.textContent = isDecimal ? value.toFixed(1) : Math.floor(value);
+
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = isDecimal ? target.toFixed(1) : target;
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    const statsSection = document.getElementById('stats');
+    let statsAnimated = false;
+
+    const statsObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !statsAnimated) {
+          statsAnimated = true;
+          document.querySelectorAll('[data-target]').forEach(el => {
+            animateCounter(el, parseFloat(el.dataset.target));
+          });
+        }
+      },
+      { threshold: 0.4 }
+    );
+
+    statsObserver.observe(statsSection);
+
+    /* Smooth scroll offset for fixed nav */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const offset = target.offsetTop - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72);
+        window.scrollTo({ top: offset, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
